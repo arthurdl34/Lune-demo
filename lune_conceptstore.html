@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lune — Boutique de Créateurs · Montpellier</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#1a1208;
+  --brun:#3d2910;
+  --or:#c8992a;
+  --or2:#e8c06a;
+  --or3:#f5e4b0;
+  --creme:#faf6ed;
+  --creme2:#f2ead8;
+  --muted:#8a7040;
+  --bordure:rgba(200,153,42,.18);
+  --doux:#c4a055;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--creme);
+  color:var(--brun);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ── CURSEUR LUNE ── */
+#c{
+  width:18px;height:18px;
+  position:fixed;pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .2s,height .2s;
+}
+#c svg{width:100%;height:100%}
+#c.xl{width:36px;height:36px}
+
+/* ── INTRO ── */
+#intro{
+  position:fixed;inset:0;z-index:8000;
+  background:var(--nuit);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:1.8rem;
+  transition:opacity 1s,visibility 1s;
+}
+#intro.out{opacity:0;visibility:hidden}
+/* Logo SVG Lune dans l'intro */
+.intro-logo-svg{
+  width:120px;height:120px;
+  opacity:0;animation:glow-in .8s .3s ease forwards;
+}
+@keyframes glow-in{to{opacity:1;transform:none}from{opacity:0;transform:scale(.8)}}
+.intro-titre{
+  font-family:'Cormorant',serif;font-style:italic;
+  font-size:clamp(2rem,5vw,4rem);font-weight:300;
+  color:var(--or2);letter-spacing:.12em;
+  opacity:0;animation:glow-in .7s .7s ease forwards;
+}
+.intro-sous{
+  font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(200,153,42,.5);
+  opacity:0;animation:glow-in .6s 1.1s ease forwards;
+}
+/* Étoiles intro */
+.intro-stars{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
+}
+.star{
+  position:absolute;
+  width:2px;height:2px;
+  background:var(--or);border-radius:50%;
+  animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{to{opacity:0;transform:scale(.3)}}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.6rem 5vw;transition:all .35s;
+}
+nav.fond{
+  background:rgba(250,246,237,.96);
+  backdrop-filter:blur(14px);
+  padding:1rem 5vw;
+  border-bottom:1px solid var(--bordure);
+}
+/* Logo SVG dans la nav */
+.nav-logo{
+  display:flex;align-items:center;gap:.7rem;
+  text-decoration:none;
+}
+.nav-logo-svg{width:36px;height:36px;transition:transform .3s}
+.nav-logo:hover .nav-logo-svg{transform:rotate(15deg)}
+.nav-logo-text{
+  font-family:'Cormorant',serif;font-style:italic;
+  font-size:1.5rem;font-weight:300;
+  color:var(--nuit);letter-spacing:.08em;
+}
+.nav-r{display:flex;align-items:center;gap:2rem}
+.nav-r a{
+  font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;
+  font-weight:400;color:var(--muted);
+  text-decoration:none;transition:color .2s;
+}
+.nav-r a:hover{color:var(--or)}
+.nav-cta{
+  background:var(--or)!important;color:var(--nuit)!important;
+  padding:.42rem 1.1rem!important;font-weight:500!important;
+  transition:background .2s!important;
+}
+.nav-cta:hover{background:var(--or2)!important}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  background:var(--nuit);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;
+}
+/* Ciel étoilé SVG */
+.hero-ciel{position:absolute;inset:0;pointer-events:none}
+/* Grand croissant de lune décoratif */
+.hero-lune{
+  position:absolute;right:-5vw;top:50%;
+  transform:translateY(-50%);
+  width:min(55vw,600px);height:min(55vw,600px);
+  opacity:.06;pointer-events:none;
+}
+.hero-content{
+  position:relative;z-index:2;
+  padding:9rem 5vw 6rem 8vw;
+  max-width:680px;
+}
+.h-eyebrow{
+  font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--or);margin-bottom:2rem;
+  display:flex;align-items:center;gap:.8rem;
+}
+.h-eyebrow::before{content:'🌙';font-size:.8rem}
+h1{
+  font-family:'Cormorant',serif;
+  font-size:clamp(3rem,6vw,6.5rem);
+  font-weight:300;line-height:1.0;
+  color:var(--creme);margin-bottom:2rem;
+  letter-spacing:-.01em;
+}
+h1 em{font-style:italic;color:var(--or2);display:block}
+.h-sub{
+  font-size:.95rem;font-weight:200;
+  color:rgba(250,246,237,.45);
+  line-height:2;max-width:400px;margin-bottom:3rem;
+}
+.h-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-or{
+  background:var(--or);color:var(--nuit);
+  padding:.82rem 2rem;font-size:.68rem;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;transition:all .2s;display:inline-block;
+}
+.btn-or:hover{background:var(--or2)}
+.btn-v{
+  border:1px solid rgba(200,153,42,.3);
+  color:rgba(250,246,237,.45);
+  padding:.82rem 2rem;font-size:.68rem;font-weight:300;
+  letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;transition:all .2s;display:inline-block;
+}
+.btn-v:hover{border-color:var(--or);color:var(--or)}
+/* Stats héro */
+.h-stats{
+  display:flex;gap:3rem;margin-top:4rem;
+  padding-top:2.5rem;
+  border-top:1px solid rgba(200,153,42,.12);
+  position:relative;z-index:2;
+}
+.hs{text-align:left}
+.hs-n{
+  font-family:'Cormorant',serif;font-style:italic;
+  font-size:2.5rem;color:var(--or2);line-height:1;
+}
+.hs-l{
+  font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(250,246,237,.3);margin-top:.2rem;line-height:1.5;
+}
+
+/* ── DÉFILANT ── */
+.fil{
+  background:var(--or);overflow:hidden;padding:.65rem 0;
+}
+.fil-in{
+  display:flex;gap:3.5rem;white-space:nowrap;
+  animation:march 24s linear infinite;
+}
+@keyframes march{to{transform:translateX(-50%)}}
+.fil-in span{
+  font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;
+  font-weight:500;color:var(--nuit);
+  display:flex;align-items:center;gap:1rem;
+}
+.fil-in span::before{content:'🌙';font-size:.55rem}
+
+/* ── SECTION BASE ── */
+section{padding:8rem 5vw}
+.st{
+  font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--or);margin-bottom:1.2rem;
+  display:flex;align-items:center;gap:.7rem;
+}
+.st::before{content:'✦';font-size:.45rem;color:var(--or)}
+h2{
+  font-family:'Cormorant',serif;
+  font-size:clamp(1.8rem,3.2vw,3.2rem);
+  font-weight:300;line-height:1.15;letter-spacing:.02em;
+}
+h2 em{font-style:italic;color:var(--or)}
+
+/* ── HISTOIRE ── */
+.histoire{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;
+}
+.hist-v{
+  background:var(--nuit);
+  position:relative;overflow:hidden;
+  min-height:520px;
+}
+.hist-v-glow{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 70% at 40% 50%,rgba(200,153,42,.2) 0%,transparent 55%);
+}
+/* SVG lune centré dans le visuel */
+.hist-v-lune{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:260px;height:260px;
+  opacity:.12;
+}
+.hist-v-text{
+  position:absolute;bottom:3rem;left:3rem;right:3rem;z-index:2;
+}
+.hist-v-text h3{
+  font-family:'Cormorant',serif;font-style:italic;
+  font-size:2.5rem;font-weight:300;color:var(--creme);
+  line-height:1.15;
+}
+.hist-v-text h3 em{color:var(--or2)}
+.hist-v-text small{
+  font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(200,153,42,.55);display:block;margin-top:.5rem;
+}
+.hist-t{
+  padding:5rem 6vw;
+  background:var(--creme2);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.hist-t p{
+  font-size:.92rem;font-weight:300;color:var(--muted);
+  line-height:2.1;margin-top:2rem;
+}
+.hist-t p+p{margin-top:1rem}
+.hist-sig{
+  font-family:'Cormorant',serif;font-style:italic;
+  font-size:1.5rem;color:var(--or);margin-top:2rem;
+}
+.lien{
+  display:inline-flex;align-items:center;gap:.5rem;
+  margin-top:1.8rem;font-size:.65rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--brun);
+  text-decoration:none;border-bottom:1px solid rgba(61,41,16,.2);
+  padding-bottom:.2rem;transition:all .2s;
+}
+.lien:hover{color:var(--or);border-color:var(--or)}
+
+/* ── CRÉATEURS ── */
+.createurs{background:var(--nuit);padding:8rem 5vw}
+.createurs h2{color:var(--creme)}
+.createurs .st{color:var(--or2)}
+.cr-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem}
+.cr-head p{font-size:.85rem;font-weight:200;color:rgba(250,246,237,.3);max-width:240px;line-height:1.9;text-align:right}
+.cr-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:3px;
+}
+.cc{
+  position:relative;overflow:hidden;
+  cursor:pointer;
+  aspect-ratio:3/4;
+}
+.cc:first-child{grid-column:span 2;aspect-ratio:16/9}
+.cc-in{
+  position:absolute;inset:0;
+  transition:transform .65s ease;
+}
+.cc:hover .cc-in{transform:scale(1.04)}
+
+/* Fonds dorés/nocturnes uniques */
+.cf1{background:#1a1208;background-image:radial-gradient(at 35% 60%,rgba(200,153,42,.5) 0%,transparent 50%),radial-gradient(at 75% 20%,rgba(232,192,106,.2) 0%,transparent 40%),repeating-linear-gradient(45deg,rgba(200,153,42,.03) 0,rgba(200,153,42,.03) 1px,transparent 0,transparent 20px)}
+.cf2{background:#150f05;background-image:radial-gradient(at 60% 40%,rgba(232,192,106,.35) 0%,transparent 50%),radial-gradient(at 15% 80%,rgba(200,153,42,.25) 0%,transparent 45%)}
+.cf3{background:#0e0b04;background-image:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(200,153,42,.3) 0%,transparent 55%)}
+.cf4{background:#1a1208;background-image:radial-gradient(at 25% 35%,rgba(232,192,106,.4) 0%,transparent 50%),radial-gradient(at 75% 75%,rgba(200,153,42,.2) 0%,transparent 45%)}
+.cf5{background:#120e06;background-image:radial-gradient(at 65% 30%,rgba(200,153,42,.45) 0%,transparent 50%),repeating-linear-gradient(-45deg,rgba(200,153,42,.025) 0,rgba(200,153,42,.025) 1px,transparent 0,transparent 14px)}
+
+.cc-ov{
+  position:absolute;inset:0;z-index:2;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:2rem 1.8rem;
+  background:linear-gradient(to top,rgba(26,18,8,.9) 0%,transparent 50%);
+}
+.cc-cat{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);margin-bottom:.4rem}
+.cc-titre{
+  font-family:'Cormorant',serif;font-style:italic;
+  font-size:1.3rem;font-weight:300;color:var(--creme);line-height:1.1;
+}
+.cc-arr{
+  font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(250,246,237,.3);margin-top:.5rem;
+  opacity:0;transform:translateY(5px);transition:all .3s;
+}
+.cc:hover .cc-arr{opacity:1;transform:none}
+
+/* ── VALEURS ── */
+.valeurs{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--bordure);padding:0;
+}
+.val{
+  background:var(--creme);padding:4.5rem 3rem;
+  transition:background .2s;position:relative;overflow:hidden;
+}
+.val:hover{background:var(--creme2)}
+.val-icon{
+  font-size:2rem;margin-bottom:1.5rem;display:block;
+}
+.val-num{
+  font-family:'Cormorant',serif;font-style:italic;
+  font-size:4.5rem;font-weight:300;
+  color:rgba(200,153,42,.08);line-height:1;margin-bottom:1.2rem;
+}
+.val h3{
+  font-family:'Cormorant',serif;
+  font-size:1.3rem;font-weight:400;margin-bottom:.7rem;
+}
+.val h3 em{font-style:italic;color:var(--or)}
+.val p{font-size:.85rem;font-weight:300;color:var(--muted);line-height:1.95}
+
+/* ── ATELIERS ── */
+.ateliers{
+  background:var(--nuit);padding:8rem 5vw;
+  position:relative;overflow:hidden;
+}
+.ateliers::before{
+  content:'';position:absolute;
+  right:-10%;top:50%;transform:translateY(-50%);
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,153,42,.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+.ateliers h2{color:var(--creme)}
+.ateliers .st{color:var(--or2)}
+.at-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:3px;margin-top:3.5rem;
+}
+.at-card{
+  background:rgba(200,153,42,.05);
+  border:1px solid rgba(200,153,42,.1);
+  padding:3rem 2.5rem;
+  transition:background .2s,border-color .2s;
+  position:relative;overflow:hidden;
+}
+.at-card:hover{
+  background:rgba(200,153,42,.1);
+  border-color:rgba(200,153,42,.25);
+}
+.at-icon{font-size:2rem;margin-bottom:1.5rem;display:block}
+.at-card h3{
+  font-family:'Cormorant',serif;font-size:1.4rem;
+  font-weight:400;color:var(--creme);margin-bottom:.7rem;
+}
+.at-card h3 em{font-style:italic;color:var(--or2)}
+.at-card p{font-size:.85rem;font-weight:200;color:rgba(250,246,237,.4);line-height:1.9}
+
+/* ── CONTACT ── */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr}
+.cg{background:var(--brun);padding:6rem 5vw;position:relative;overflow:hidden}
+.cg::before{
+  content:'';position:absolute;
+  bottom:-5rem;right:-5rem;
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,153,42,.1) 0%,transparent 70%);
+}
+.cg .st{color:var(--or2);position:relative;z-index:2}
+.cg h2{color:var(--creme);position:relative;z-index:2}
+.cg h2 em{color:var(--or2)}
+.ci-bloc{margin-top:2.5rem;position:relative;z-index:2;border-top:1px solid rgba(250,246,237,.08)}
+.ci-l{
+  display:flex;gap:1.5rem;padding:.9rem 0;
+  border-bottom:1px solid rgba(250,246,237,.06);
+  font-size:.85rem;
+}
+.ci-label{font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;color:var(--or2);min-width:65px}
+.ci-val{color:rgba(250,246,237,.45);font-weight:200;line-height:1.8}
+.ci-val a{color:var(--or2);text-decoration:none}
+.ci-val a:hover{text-decoration:underline}
+.hors{margin-top:2rem;border-top:1px solid rgba(250,246,237,.07);position:relative;z-index:2}
+.hor{display:flex;justify-content:space-between;padding:.75rem 0;border-bottom:1px solid rgba(250,246,237,.05);font-size:.82rem}
+.hj{color:rgba(250,246,237,.3);font-weight:200}
+.hh{color:rgba(250,246,237,.65)}
+.hh.f{color:rgba(200,153,42,.3)}
+
+.cd{padding:6rem 5vw;background:var(--creme2)}
+.fg{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.4rem}
+.fg label{font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(61,41,16,.35)}
+.fg input,.fg textarea{
+  background:transparent;border:none;
+  border-bottom:1px solid var(--bordure);
+  padding:.65rem 0;font-size:.9rem;font-weight:300;
+  color:var(--brun);outline:none;
+  font-family:'DM Sans',sans-serif;
+  transition:border-color .2s;width:100%;
+}
+.fg input:focus,.fg textarea:focus{border-color:var(--or)}
+.fg textarea{resize:none;height:90px}
+.fg-2{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.sbtn{
+  margin-top:1rem;background:var(--or);color:var(--nuit);
+  border:none;padding:.88rem 2.5rem;cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  font-size:.65rem;letter-spacing:.17em;text-transform:uppercase;
+  font-weight:500;transition:background .2s;
+}
+.sbtn:hover{background:var(--or2)}
+
+/* ── FOOTER ── */
+footer{background:var(--nuit);padding:5rem 5vw 2rem}
+.ft{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:4rem;padding-bottom:4rem;border-bottom:1px solid rgba(200,153,42,.1)}
+.ft-logo{display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem}
+.ft-logo-svg{width:40px;height:40px}
+.ft-logo-text{
+  font-family:'Cormorant',serif;font-style:italic;
+  font-size:1.6rem;font-weight:300;color:var(--creme);letter-spacing:.06em;
+}
+.ft-tag{font-size:.78rem;font-weight:200;color:rgba(250,246,237,.3);line-height:1.9}
+.ft-col h4{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(200,153,42,.45);margin-bottom:1.3rem}
+.ft-col ul{list-style:none}
+.ft-col li{margin-bottom:.55rem}
+.ft-col a{text-decoration:none;font-size:.8rem;font-weight:200;color:rgba(250,246,237,.25);transition:color .2s}
+.ft-col a:hover{color:var(--or)}
+.ft-bot{display:flex;justify-content:space-between;padding-top:2rem;font-size:.68rem;color:rgba(250,246,237,.15);flex-wrap:wrap;gap:1rem;align-items:center}
+.ft-soc{display:flex;gap:1.5rem}
+.ft-soc a{color:rgba(250,246,237,.15);text-decoration:none;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;transition:color .2s}
+.ft-soc a:hover{color:var(--or)}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .75s,transform .75s}
+.rv.in{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .histoire{grid-template-columns:1fr}
+  .hist-v{min-height:300px}
+  .cr-grid{grid-template-columns:1fr 1fr}
+  .cc:first-child{grid-column:span 2;aspect-ratio:16/7}
+  .valeurs{grid-template-columns:1fr}
+  .at-grid{grid-template-columns:1fr}
+  .contact-wrap{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr 1fr;gap:3rem}
+  nav .nav-r a:not(.nav-cta){display:none}
+  .fg-2{grid-template-columns:1fr}
+  .h-stats{gap:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- Curseur lune -->
+<div id="c">
+  <svg viewBox="0 0 24 24" fill="none">
+    <path d="M12 3C7.5 3 4 6.5 4 11C4 15.5 7.5 19 12 19C14.5 19 16.7 17.9 18.2 16.2C17.5 16.4 16.8 16.5 16 16.5C12 16.5 8.5 13 8.5 9C8.5 6.8 9.5 4.8 11 3.5C11.3 3.2 11.7 3.1 12 3Z" fill="#c8992a" opacity=".8"/>
+    <circle cx="18" cy="5" r="1" fill="#c8992a" opacity=".4"/>
+    <circle cx="20" cy="9" r=".7" fill="#c8992a" opacity=".3"/>
+    <circle cx="16" cy="2" r=".5" fill="#c8992a" opacity=".5"/>
+  </svg>
+</div>
+
+<!-- INTRO -->
+<div id="intro">
+  <!-- Étoiles -->
+  <div class="intro-stars" id="stars"></div>
+  <!-- Logo Lune -->
+  <svg class="intro-logo-svg" viewBox="0 0 120 120">
+    <defs>
+      <radialGradient id="lg" cx="40%" cy="40%">
+        <stop offset="0%" stop-color="#e8c06a"/>
+        <stop offset="100%" stop-color="#c8992a"/>
+      </radialGradient>
+    </defs>
+    <!-- Cercle fond -->
+    <circle cx="60" cy="60" r="58" fill="rgba(200,153,42,.1)" stroke="rgba(200,153,42,.3)" stroke-width=".8"/>
+    <!-- Croissant -->
+    <path d="M60 20C38 20 20 38 20 60C20 82 38 100 60 100C70 100 79 96 86 90C80 88 75 83 75 75C75 60 87 48 100 46C96 31 79 20 60 20Z" fill="url(#lg)" opacity=".9"/>
+    <!-- Étoiles autour -->
+    <text x="90" y="35" fill="#e8c06a" font-size="8" text-anchor="middle" opacity=".7">✦</text>
+    <text x="30" y="90" fill="#e8c06a" font-size="6" text-anchor="middle" opacity=".5">✦</text>
+    <text x="95" y="75" fill="#e8c06a" font-size="5" text-anchor="middle" opacity=".4">✦</text>
+    <text x="25" y="40" fill="#e8c06a" font-size="7" text-anchor="middle" opacity=".6">✦</text>
+    <!-- Texte LUNE -->
+    <text x="60" y="65" fill="#faf6ed" font-family="Cormorant, serif" font-style="italic" font-size="18" text-anchor="middle" opacity=".9" font-weight="300">Lune</text>
+  </svg>
+  <div class="intro-titre">Lune</div>
+  <div class="intro-sous">Boutique de Créateurs · Montpellier</div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <!-- Logo SVG Lune petit -->
+    <svg class="nav-logo-svg" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="rgba(200,153,42,.1)" stroke="rgba(200,153,42,.25)" stroke-width=".5"/>
+      <path d="M20 7C12 7 6 13 6 20C6 27 12 33 20 33C23.5 33 26.5 31.8 28.8 29.7C26.8 29.3 25 27.8 25 25C25 20 29.5 16 34 15.2C32.5 10.2 26.7 7 20 7Z" fill="#c8992a" opacity=".85"/>
+      <text x="20" y="22" fill="#faf6ed" font-family="serif" font-style="italic" font-size="7" text-anchor="middle" opacity=".8">L</text>
+    </svg>
+    <span class="nav-logo-text">Lune</span>
+  </a>
+  <div class="nav-r">
+    <a href="#histoire">La boutique</a>
+    <a href="#createurs">Créateurs</a>
+    <a href="#ateliers">Ateliers</a>
+    <a href="#contact" class="nav-cta">Nous trouver</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- Ciel étoilé -->
+  <svg class="hero-ciel" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <!-- Étoiles -->
+    <circle cx="100" cy="80" r="1" fill="#c8992a" opacity=".4"/>
+    <circle cx="250" cy="150" r=".7" fill="#e8c06a" opacity=".5"/>
+    <circle cx="400" cy="60" r="1.2" fill="#c8992a" opacity=".3"/>
+    <circle cx="600" cy="200" r=".8" fill="#e8c06a" opacity=".4"/>
+    <circle cx="800" cy="100" r="1" fill="#c8992a" opacity=".5"/>
+    <circle cx="950" cy="50" r=".6" fill="#e8c06a" opacity=".3"/>
+    <circle cx="1100" cy="180" r="1.2" fill="#c8992a" opacity=".4"/>
+    <circle cx="1300" cy="80" r=".8" fill="#e8c06a" opacity=".5"/>
+    <circle cx="150" cy="300" r=".5" fill="#c8992a" opacity=".3"/>
+    <circle cx="350" cy="350" r="1" fill="#e8c06a" opacity=".4"/>
+    <circle cx="700" cy="280" r=".7" fill="#c8992a" opacity=".5"/>
+    <circle cx="1050" cy="320" r=".9" fill="#e8c06a" opacity=".3"/>
+    <circle cx="1250" cy="250" r=".6" fill="#c8992a" opacity=".4"/>
+    <!-- Halo doux à droite -->
+    <ellipse cx="1100" cy="450" rx="350" ry="350" fill="rgba(200,153,42,.04)"/>
+    <ellipse cx="1100" cy="450" rx="200" ry="200" fill="rgba(200,153,42,.04)"/>
+  </svg>
+  <!-- Grand croissant -->
+  <svg class="hero-lune" viewBox="0 0 300 300">
+    <path d="M150 20C80 20 25 75 25 150C25 225 80 280 150 280C185 280 217 266 240 243C222 237 208 220 208 200C208 155 248 118 290 114C280 60 220 20 150 20Z" fill="#c8992a"/>
+  </svg>
+  <div class="hero-content rv">
+    <div class="h-eyebrow">Boutique associative de créateurs · Montpellier</div>
+    <h1>L'art local<br><em>à porter, à offrir,<br>à chérir.</em></h1>
+    <p class="h-sub">Bijoux, céramiques, cosmétiques, textiles — des créations uniques fabriquées par des artisans locaux dans un univers poétique et chaleureux.</p>
+    <div class="h-btns">
+      <a href="#createurs" class="btn-or">Découvrir les créateurs</a>
+      <a href="#ateliers" class="btn-v">Voir les ateliers</a>
+    </div>
+    <div class="h-stats rv">
+      <div class="hs"><div class="hs-n">20+</div><div class="hs-l">créateurs<br>locaux</div></div>
+      <div class="hs"><div class="hs-n">∞</div><div class="hs-l">ateliers<br>créatifs</div></div>
+      <div class="hs"><div class="hs-n">4.9★</div><div class="hs-l">avis<br>Google</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DÉFILANT -->
+<div class="fil">
+  <div class="fil-in">
+    <span>Créateurs Locaux</span><span>Bijoux Artisanaux</span>
+    <span>Céramiques</span><span>Cosmétiques Naturels</span>
+    <span>Ateliers Créatifs</span><span>9 rue Doria · Montpellier</span>
+    <span>Créateurs Locaux</span><span>Bijoux Artisanaux</span>
+    <span>Céramiques</span><span>Cosmétiques Naturels</span>
+    <span>Ateliers Créatifs</span><span>9 rue Doria · Montpellier</span>
+  </div>
+</div>
+
+<!-- HISTOIRE -->
+<section class="histoire rv" id="histoire">
+  <div class="hist-v rv">
+    <div class="hist-v-glow"></div>
+    <!-- Lune SVG décorative -->
+    <svg class="hist-v-lune" viewBox="0 0 260 260">
+      <circle cx="130" cy="130" r="120" fill="none" stroke="#c8992a" stroke-width=".8"/>
+      <circle cx="130" cy="130" r="80" fill="none" stroke="#c8992a" stroke-width=".5"/>
+      <path d="M130 30C80 30 40 70 40 130C40 190 80 230 130 230C158 230 183 218 200 198C185 193 174 178 174 160C174 122 207 95 240 91C232 55 185 30 130 30Z" fill="#c8992a" opacity=".15"/>
+    </svg>
+    <div class="hist-v-text">
+      <h3>Un lieu<br><em>poétique</em><br>& vivant</h3>
+      <small>9 rue Doria · Montpellier</small>
+    </div>
+  </div>
+  <div class="hist-t rv">
+    <div class="st">Notre histoire</div>
+    <h2>Une boutique<br>associative,<br>un <em>collectif</em> de créateurs.</h2>
+    <p>Lune est bien plus qu'une boutique — c'est un lieu de vie géré par les créateurs eux-mêmes. Bijoux, céramiques, cosmétiques naturels, vêtements de créateurs, papeterie, objets de décoration... Tout est fabriqué à la main par des artisans locaux et français.</p>
+    <p>Ici, quand vous posez une question sur un article, c'est souvent la personne qui l'a fabriqué qui vous répond. Cette proximité unique avec les créateurs rend chaque visite chaleureuse et authentique.</p>
+    <div class="hist-sig">— L'équipe Lune 🌙</div>
+    <a href="#contact" class="lien">Venir nous voir →</a>
+  </div>
+</section>
+
+<!-- CRÉATEURS -->
+<section class="createurs rv" id="createurs">
+  <div class="cr-head rv">
+    <div>
+      <div class="st">Ce que vous trouverez</div>
+      <h2>Les <em>créations</em></h2>
+    </div>
+    <p>Fabriqué à la main, en France, par des artisans passionnés. Renouvelé au fil des saisons.</p>
+  </div>
+  <div class="cr-grid rv">
+    <div class="cc">
+      <div class="cc-in cf1"></div>
+      <div class="cc-ov">
+        <div class="cc-cat">Art porté</div>
+        <div class="cc-titre">Bijoux & Accessoires artisanaux</div>
+        <div class="cc-arr">Découvrir →</div>
+      </div>
+    </div>
+    <div class="cc">
+      <div class="cc-in cf2"></div>
+      <div class="cc-ov">
+        <div class="cc-cat">Art de vivre</div>
+        <div class="cc-titre">Céramiques<br>& Déco</div>
+        <div class="cc-arr">Voir →</div>
+      </div>
+    </div>
+    <div class="cc">
+      <div class="cc-in cf3"></div>
+      <div class="cc-ov">
+        <div class="cc-cat">Bien-être</div>
+        <div class="cc-titre">Cosmétiques<br>naturels</div>
+        <div class="cc-arr">Voir →</div>
+      </div>
+    </div>
+    <div class="cc">
+      <div class="cc-in cf4"></div>
+      <div class="cc-ov">
+        <div class="cc-cat">Mode</div>
+        <div class="cc-titre">Vêtements<br>de créateurs</div>
+        <div class="cc-arr">Voir →</div>
+      </div>
+    </div>
+    <div class="cc">
+      <div class="cc-in cf5"></div>
+      <div class="cc-ov">
+        <div class="cc-cat">Cadeaux</div>
+        <div class="cc-titre">Papeterie &<br>Idées cadeaux</div>
+        <div class="cc-arr">Voir →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALEURS -->
+<div class="valeurs rv">
+  <div class="val rv">
+    <span class="val-icon">🌙</span>
+    <h3>100% <em>local</em></h3>
+    <p>Tous nos créateurs sont français, la plupart Montpelliérains. Chaque achat soutient directement un artisan de votre région.</p>
+  </div>
+  <div class="val rv">
+    <span class="val-icon">✦</span>
+    <h3>Fait <em>à la main</em></h3>
+    <p>Aucun produit industriel. Tout est fabriqué manuellement, en petites séries ou en pièce unique. Vous portez quelque chose d'unique.</p>
+  </div>
+  <div class="val rv">
+    <span class="val-icon">☀️</span>
+    <h3>Boutique <em>vivante</em></h3>
+    <p>Les créateurs gèrent la boutique eux-mêmes. Rencontrez les artisans, posez vos questions, découvrez leurs univers en direct.</p>
+  </div>
+</div>
+
+<!-- ATELIERS -->
+<section class="ateliers rv" id="ateliers">
+  <div class="st rv">Ateliers créatifs</div>
+  <h2 class="rv" style="color:var(--creme)">Venez <em>créer</em> avec nous.</h2>
+  <p class="rv" style="font-size:.9rem;font-weight:200;color:rgba(250,246,237,.4);margin-top:.8rem;max-width:500px;line-height:2">Participez à nos ateliers animés par les créateurs de la boutique. Repartez avec votre propre création !</p>
+  <div class="at-grid rv">
+    <div class="at-card">
+      <span class="at-icon">💍</span>
+      <h3>Atelier <em>Bijoux</em></h3>
+      <p>Apprenez à créer vos propres bijoux avec les techniques des artisans de Lune. Initiation ou perfectionnement, selon votre niveau.</p>
+    </div>
+    <div class="at-card">
+      <span class="at-icon">🎨</span>
+      <h3>Atelier <em>Céramique</em></h3>
+      <p>Modelez, tournez, décorez — initiez-vous à la céramique dans un cadre chaleureux et repartez avec votre pièce unique.</p>
+    </div>
+    <div class="at-card">
+      <span class="at-icon">🌿</span>
+      <h3>Atelier <em>Cosmétiques</em></h3>
+      <p>Fabriquez vos propres cosmétiques naturels — baumes, crèmes, sérums — avec des ingrédients biologiques et naturels.</p>
+    </div>
+    <div class="at-card">
+      <span class="at-icon">✂️</span>
+      <h3>Atelier <em>Textile</em></h3>
+      <p>Couture, broderie, macramé... Nos créatrices textiles vous accueillent pour des ateliers conviviaux et créatifs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-wrap rv" id="contact">
+  <div class="cg rv">
+    <div class="st">Nous trouver</div>
+    <h2>La <em>boutique</em></h2>
+    <div class="ci-bloc">
+      <div class="ci-l">
+        <span class="ci-label">Adresse</span>
+        <span class="ci-val">9 rue Doria<br>34000 Montpellier</span>
+      </div>
+      <div class="ci-l">
+        <span class="ci-label">Email</span>
+        <span class="ci-val"><a href="mailto:hello.lune.conceptstore@gmail.com">hello.lune.conceptstore@gmail.com</a></span>
+      </div>
+    </div>
+    <div class="hors">
+      <div class="hor"><span class="hj">Lundi – Samedi</span><span class="hh">10h – 19h</span></div>
+      <div class="hor"><span class="hj">Dimanche</span><span class="hh f">Fermé</span></div>
+    </div>
+  </div>
+  <div class="cd rv">
+    <div class="st">Nous écrire</div>
+    <h2>Une <em>question</em> ?</h2>
+    <div style="margin-top:2.5rem">
+      <div class="fg-2">
+        <div class="fg"><label>Prénom</label><input type="text" placeholder="Marie"></div>
+        <div class="fg"><label>Nom</label><input type="text" placeholder="Dupont"></div>
+      </div>
+      <div class="fg"><label>Email</label><input type="email" placeholder="marie@email.fr"></div>
+      <div class="fg"><label>Message</label><textarea placeholder="Votre message, une demande d'atelier…"></textarea></div>
+      <button class="sbtn" id="sbtn">Envoyer →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div>
+      <div class="ft-logo">
+        <svg class="ft-logo-svg" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="19" fill="rgba(200,153,42,.1)" stroke="rgba(200,153,42,.2)" stroke-width=".5"/>
+          <path d="M20 7C12 7 6 13 6 20C6 27 12 33 20 33C23.5 33 26.5 31.8 28.8 29.7C26.8 29.3 25 27.8 25 25C25 20 29.5 16 34 15.2C32.5 10.2 26.7 7 20 7Z" fill="#c8992a" opacity=".8"/>
+        </svg>
+        <span class="ft-logo-text">Lune</span>
+      </div>
+      <p class="ft-tag">Boutique associative de créateurs locaux au cœur de Montpellier. Bijoux, céramiques, cosmétiques naturels, mode et ateliers créatifs.</p>
+    </div>
+    <div class="ft-col">
+      <h4>Créations</h4>
+      <ul>
+        <li><a href="#">Bijoux & Accessoires</a></li>
+        <li><a href="#">Céramiques & Déco</a></li>
+        <li><a href="#">Cosmétiques naturels</a></li>
+        <li><a href="#">Vêtements créateurs</a></li>
+        <li><a href="#">Papeterie & Cadeaux</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>La boutique</h4>
+      <ul>
+        <li><a href="#">Notre histoire</a></li>
+        <li><a href="#">Nos créateurs</a></li>
+        <li><a href="#">Ateliers créatifs</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">9 rue Doria, 34000</a></li>
+        <li><a href="#">Montpellier</a></li>
+        <li><a href="#">Lun–Sam : 10h–19h</a></li>
+        <li><a href="mailto:hello.lune.conceptstore@gmail.com">hello.lune.conceptstore</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <span>© 2026 Lune Concept Store · Montpellier 🌙</span>
+    <div class="ft-soc">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Étoiles intro
+const starsDiv=document.getElementById('stars');
+for(let i=0;i<60;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.animationDelay=Math.random()*3+'s';
+  s.style.animationDuration=(1.5+Math.random()*2)+'s';
+  starsDiv.appendChild(s);
+}
+
+// Intro
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('intro').classList.add('out'),2200)});
+
+// Curseur
+const c=document.getElementById('c');
+document.addEventListener('mousemove',e=>{c.style.left=e.clientX+'px';c.style.top=e.clientY+'px'});
+document.querySelectorAll('a,button,.cc,.val,.at-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>c.classList.add('xl'));
+  el.addEventListener('mouseleave',()=>c.classList.remove('xl'));
+});
+
+// Nav
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('fond',scrollY>60));
+
+// Reveal
+const ob=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>ob.observe(el));
+
+// Form
+document.getElementById('sbtn').addEventListener('click',e=>{
+  e.preventDefault();const b=e.target;
+  b.textContent='Message envoyé ✓';b.style.background='#3d6642';
+  setTimeout(()=>{b.textContent='Envoyer →';b.style.background=''},3000);
+});
+</script>
+</body>
+</html>
